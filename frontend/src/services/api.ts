@@ -1,5 +1,7 @@
 
-const API = "http://127.0.0.1:8000";
+const API = import.meta.env.PROD
+  ? "https://minicrm-api-soh9.onrender.com"
+  : "http://127.0.0.1:8000";
 
 async function request(path: string, options: RequestInit = {}) {
   const response = await fetch(`${API}${path}`, {
